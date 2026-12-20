@@ -152,7 +152,7 @@ const Refs = (() => {
       const host = d.querySelector('p'); (MODELS[d.dataset.preset] || []).forEach(k => citeAt(host, k));
     }
     // "For scientists" block sits just above the footer
-    if (SCI[id]) panel.insertAdjacentHTML('beforeend', `<details class="sci"><summary>For scientists: equations, assumptions, limits &amp; references</summary><div class="sci-body">${sub(SCI[id])}</div></details>`);
+    if (SCI[id]) panel.insertAdjacentHTML('beforeend', `<details class="sci"><summary>For scientists: equations, assumptions &amp; references</summary><div class="sci-body">${sub(SCI[id])}</div></details>`);
     // number globally by first appearance in reading order
     const cites = [...panel.querySelectorAll('cite[data-r]')], order = [];
     for (const c of cites) { const k = c.dataset.r; if (!num[k]) num[k] = nextNo++; if (!order.includes(k)) order.push(k); }
@@ -172,7 +172,7 @@ const Refs = (() => {
       `<li id="${anchor(k)}"><span class="rn">[${num[k]}]</span> ${B[k][0]} <a href="${B[k][1]}" target="_blank" rel="noopener">${B[k][2]}</a></li>`).join('');
     const sciBox = panel.querySelector('details.sci');
     if (items) (sciBox || panel).insertAdjacentHTML('beforeend', `<footer class="refs"><h4>References</h4><ol>${items}</ol>
-      <p class="note">Numbers are global: the same source has the same number on every tab. Calculations are checked against astropy/scipy in <a href="verification/report.html" target="_blank">the verification report</a>; stylised or approximate components are labelled on each page.</p></footer>`);
+      <p class="note">Calculations are checked against astropy/scipy in <a href="verification/report.html" target="_blank">the verification report</a>; stylised or approximate components are labelled on each page.</p></footer>`);
     // typeset math
     if (window.renderMathInElement) renderMathInElement(panel, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
   }

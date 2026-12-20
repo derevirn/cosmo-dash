@@ -1,6 +1,6 @@
 /* Overview / "Start here": the story of the universe and a glossary, for newcomers. */
 (() => {
-  const P = { id: 'overview', title: 'Start here' };
+  const P = { id: 'overview', title: 'Overview' };
   const STORY = [
     ['expansion', 'all of time', 'Expansion', 'Space keeps stretching. Radiation, matter and dark energy take turns controlling how fast.'],
     ['distances', 'today', 'Measuring the cosmos', 'Exploding stars and other "standard candles" let us measure distance and track the expansion history.'],

@@ -45,6 +45,9 @@
 <script src="js/panels/structure.js"></script>
 <script src="js/panels/web.js"></script>
 <script src="js/panels/gw.js"></script>
-<script>UI.start();</script>
+<script>
+  if (!location.hash) history.replaceState(null, '', '#expansion');
+  UI.start();
+</script>
 </body>
 </html>

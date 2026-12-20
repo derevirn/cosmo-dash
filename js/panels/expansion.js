@@ -7,7 +7,7 @@
   P.init = (root) => {
     root.innerHTML = `
       <h2>Expansion of the universe</h2>
-      <p class="lead">The scale factor a(t) solves the Friedmann equation H² = H₀²·E(a)². Drag the cosmic-time slider (or press play) and watch comoving galaxies drift apart while a photon's wavelength stretches with a.</p>
+      <p class="lead">Drag the cosmic-time slider (or press play) and watch comoving galaxies drift apart while a photon's wavelength stretches with scale factor a(t).</p>
       <div class="explain plain"><h4>How the universe grows</h4><p>Space has been stretching since the Big Bang. The <b>scale factor a</b> tracks the size of the universe relative to today: a = 1 now, a = 0.5 when every distance was half as large. Matter (including invisible dark matter) pulls and slows the stretching, while dark energy pushes and speeds it up. Which one wins depends on the recipe of ingredients, and that recipe decides the universe's past and its future.</p><p><b>Try this:</b></p><ul><li>Press <i>Einstein–de Sitter</i> (matter only): expansion keeps slowing but never stops.</li><li>Press <i>Closed (Ωm=2)</i>: gravity wins, expansion halts and the universe collapses in a "Big Crunch".</li><li>Push w₀ below −1 on the left: dark energy grows and the universe ends in a "Big Rip".</li></ul></div>
       <div class="stats" id="ex_stats"></div>
       <div class="row c2">
