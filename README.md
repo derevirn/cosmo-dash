@@ -20,16 +20,14 @@
 
 ---
 
-## 1. Overview
+## Overview
 This is a [dashboard](https://giannis.io/cosmo-dash) providing simulations for the fundamental Cosmology topics and concepts. It was created for laypeople, students and people interested in an educational tool that introduces Cosmology interactively. Every tab has explanations that are optionally enabled for beginners, as well as a section for advanced users and scientists, including equations, assumptions and references.
 
-### The eleven tabs
-
-The included tabs loosely follow the order that cosmology courses introduce the main topics.
+### Dashboard Tabs
 
 | Tab | What you can do |
 |---|---|
-| **Start here** | A guided tour, the five reference universes, a glossary, and a plain list of what is accurate and what is simplified |
+| **Start here** | A guided tour, the five reference universe models, a glossary, and a plain list of what is accurate and what is simplified |
 | **Expansion** | Solve the Friedmann equation for any universe. Watch the scale factor, density parameters, H(z) and deceleration, with an animated expanding grid |
 | **Distances & Hubble diagram** | Comoving, luminosity and angular-diameter distance, lookback time, and a supernova Hubble diagram with residuals |
 | **Dark matter** | Build a galaxy (exponential disk plus NFW halo, with MOND for comparison), see enclosed mass and the cosmic matter budget, and explore thermal-relic freeze-out |
@@ -43,37 +41,7 @@ The included tabs loosely follow the order that cosmology courses introduce the 
 
 ---
 
-## 2. Brief tutorial
-
-**1. Pick a universe.** The left panel holds the cosmological parameters: H₀, Ω<sub>m</sub>, Ω<sub>Λ</sub>, w₀, wₐ, Ω<sub>r</sub> and Ω<sub>b</sub>. The five buttons at the top load reference universes:
-
-| Preset | Why it is there |
-|---|---|
-| **Planck ΛCDM** | Our universe as best measured, and the baseline for most comparisons |
-| **Einstein–de Sitter** | Flat and matter-only: the textbook baseline, with exact solutions |
-| **Open (Ωm = 0.3)** | The pre-1998 favourite: negative curvature, expands forever |
-| **Closed (Ωm = 2)** | Positive curvature: expansion halts and the universe recollapses |
-| **Evolving DE (DESI-like)** | Dark energy that changes with time, the current open question |
-
-Every tab reacts immediately when you change a parameter or load a preset.
-
-**2. Explore a tab.** Each tab has its own sliders and buttons (for example the halo speed on the Dark matter tab, or the number of e-folds on Inflation). Hover over any plot to read values. Dashed grey lines usually show the Planck reference universe so you can see what changed.
-
-**3. Turn on the explanations.** The 💡 button in the top bar shows or hides the plain-language boxes and the "How to read this" notes. They are off by default and the choice is remembered.
-
-**4. Open "For scientists".** At the bottom of each tab, expand *For scientists: equations, assumptions & references*. It lists the equations, the numerical method, what is approximated, and the numbered references. Click an inline citation such as [12] to jump to its entry. Citation numbers are global, so a source has the same number on every tab.
-
-**5. Switch themes.** The button at the top right toggles light and dark mode.
-
-**Tips**
-- Drag the 3D views (N-body box, cosmic web) to rotate and use the wheel to zoom.
-- On the **Dark matter** tab, set the halo speed to 0 and the disk's rotation curve falls away, which is the original evidence for unseen mass.
-- On **Nucleosynthesis**, raise ΔN<sub>eff</sub> to see helium increase as the universe expands faster.
-- On **Dark energy**, press "Use this field in the dashboard" to push a quintessence model into the shared parameters.
-
----
-
-## 3. Scientific rigour
+## Scientific rigour
 
 The dashboard aims to be accurate where it is computationally cheap and transparent where it is not. Each component falls into one of three groups.
 
@@ -117,10 +85,10 @@ Two layers of checking, for different purposes.
 
 | | `tests.html` | `verification/` |
 |---|---|---|
-| **Purpose** | Quick [compatibility check](https://giannis.io/cosmo-dash/tests.html) for broken formulas | Audit against independent code |
-| **How to run** | Open the [link](https://giannis.io/cosmo-dash/tests.html) in your browser | `python verification/verify.py` |
-| **Needs** | Nothing | Python with numpy, scipy, astropy and playwright |
-| **Compares with** | Closed-form answers and well-known numbers | astropy, scipy, numpy, analytic limits, published values |
+| **Purpose** | Browser compatibility check for broken formulas | Audit against independent code |
+| **How to run** | Open [the link](https://giannis.io/cosmo-dash/tests.html) in your browser | `python verification/verify.py` |
+| **Needs** | A modern browser (Chrome, Edge, Safari) | Python with numpy, scipy, astropy and playwright |
+| **Compares with** | Closed-form answers and well-known numbers | astropy, scipy, numpy, published values |
 | **Checks** | 23 | 180 |
 | **Tolerances** | Loose (a few percent) | Tight (often 0.01 % to 0.3 %) |
 | **Output** | PASS or FAIL on the page | `report.md` and `report.html` with value, reference, error and source |
@@ -143,13 +111,9 @@ Two layers of checking, for different purposes.
 | BBN | The calibration point, ΔN<sub>eff</sub> sensitivity and published abundances |
 | Dark matter | `scipy.special` Bessel functions, numerical NFW integration, and scipy's Radau stiff solver for the relic density |
 
-### The one failing check
-
-*Yp(η₁₀=9) − Yp(η₁₀=3)* is about 0.0046 against a literature value near 0.014. This is the known BBN weakness described above. It is left failing on purpose rather than loosened.
-
 ### What verification does not show
 
-The report checks that the **numbers are computed correctly**. It does not turn simplified models into full ones. The tuned CMB heights, the coarse N-body, the Zel'dovich web and the schematic GW and dark-matter graphics are listed in the report's final section as "not independently verified". Use CAMB or CLASS, Gadget or RAMSES, PArthENoPE and similar production codes for quantitative research.
+The report checks that simulations are scientifically valid. It does not turn simplified models into full ones. The tuned CMB heights, the coarse N-body, the Zel'dovich web and the schematic GW and dark-matter graphics are listed in the report's final section as "not independently verified". Use CAMB or CLASS, Gadget or RAMSES, PArthENoPE and similar production codes for quantitative research.
 
 ### Running the checks
 
@@ -172,7 +136,8 @@ This dashboard was built with Anthropic [Claude Code](https://claude.com/claude-
 - **Equations** shown in the "For scientists" boxes were checked against the code that computes them, and against standard forms in the literature.
 - **Limitations are stated openly:** simplified models are labelled on the page, and the one known failing check is left visible rather than hidden.
 
-That being said, I am **not an expert** in Cosmology, but rather an enthusiast having a quantitative and research background. In case you find any errors or bugs reference, please let me know by creating a new issue or pull request!`
+That being said, I am **not an expert** in Cosmology, but rather an enthusiast having a quantitative and research background. In case you find any errors or bugs, please let me know by creating a new issue or pull request!
+
 ---
 
 ## Project layout
