@@ -172,7 +172,7 @@ This dashboard was built with Anthropic [Claude Code](https://claude.com/claude-
 - **Equations** shown in the "For scientists" boxes were checked against the code that computes them, and against standard forms in the literature.
 - **Limitations are stated openly:** simplified models are labelled on the page, and the one known failing check is left visible rather than hidden.
 
-That being said, I am **not an expert** in Cosmology, but rather an enthusiast having a quantitative and research background. In case you find any errors or bugs reference, please let me know by creating a new issue or pull request!
+That being said, I am **not an expert** in Cosmology, but rather an enthusiast having a quantitative and research background. In case you find any errors or bugs reference, please let me know by creating a new issue or pull request!`
 ---
 
 ## Project layout
