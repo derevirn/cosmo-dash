@@ -1,0 +1,6 @@
+# Tools used only by verification/verify.py (the dashboard itself needs none of these).
+# Versions are the ones the latest report was generated with.
+numpy>=2.4
+scipy>=1.18
+astropy>=8.0
+playwright>=1.60

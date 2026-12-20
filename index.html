@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmology Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="js/vendor/katex/katex.min.css">
+</head>
+<body>
+<header>
+  <h1 class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--title-1)"/><stop offset="1" stop-color="var(--title-2)"/></linearGradient></defs><circle cx="16" cy="16" r="3.2" fill="url(#lg)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="url(#lg)" stroke-width="1.6" transform="rotate(-28 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".55" transform="rotate(32 16 16)"/><circle cx="27.3" cy="10.2" r="1.7" fill="var(--title-2)"/></svg><span class="brand-text"><span class="w1">Cosmology</span><span class="w2">Dashboard</span></span></h1>
+  <nav id="tabs"></nav>
+  <span class="spacer"></span>
+  <button class="btn" id="sideBtn" title="Show or hide the universe parameters">⚙ Universe ▾</button>
+  <button class="btn" id="explainBtn" title="Show or hide the plain-language explanations">💡 Explanations: on</button>
+  <button class="btn" id="themeBtn" title="Switch between light and dark mode">☀ Light mode</button>
+</header>
+<aside id="side">
+  <h2>Universe model</h2>
+  <div class="btns" id="presets"></div>
+  <p class="note" id="presetHint">What do these five universes mean? See <a href="#overview">Start here</a>.</p>
+  <div id="sliders"></div>
+  <div class="stat"><div class="k">Curvature Ω<sub>k</sub></div><div class="v" id="okv">0</div>
+    <div class="u" id="geom">flat</div></div>
+  <p class="note plain">Shared by all panels. Distances in Mpc, times in Gyr. Background cosmology uses the full Friedmann equation; CMB, N-body and GW panels are simplified models.</p>
+</aside>
+<main id="main"></main>
+
+<script src="js/vendor/plotly.min.js"></script>
+<script src="js/cosmo.js"></script>
+<script src="js/vendor/katex/katex.min.js"></script>
+<script src="js/vendor/katex/auto-render.min.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/darkphys.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/panels/overview.js"></script>
+<script src="js/panels/expansion.js"></script>
+<script src="js/panels/distances.js"></script>
+<script src="js/panels/darkmatter.js"></script>
+<script src="js/panels/darkenergy.js"></script>
+<script src="js/panels/bbn.js"></script>
+<script src="js/panels/cmb.js"></script>
+<script src="js/panels/inflation.js"></script>
+<script src="js/panels/structure.js"></script>
+<script src="js/panels/web.js"></script>
+<script src="js/panels/gw.js"></script>
+<script>UI.start();</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cosmology physics tests</title>
+<style>body{font:14px monospace;background:#111;color:#eee;padding:16px}.ok{color:#0aac23}.bad{color:#eb6263}</style></head>
+<body><h3>Physics sanity checks</h3><pre id="out"></pre>
+<script src="js/cosmo.js"></script>
+<script src="js/darkphys.js"></script>
+<script>
+const P = Cosmo.PLANCK, out = document.getElementById('out');
+let fails = 0;
+function check(name, got, want, tol) {
+  const ok = Math.abs(got - want) <= tol * Math.abs(want);
+  if (!ok) fails++;
+  out.innerHTML += `<span class="${ok ? 'ok' : 'bad'}">${ok ? 'PASS' : 'FAIL'}</span> ${name}: got ${got.toFixed(4)}, expected ${want.toFixed(4)} (±${tol * 100}%)\n`;
+}
+const eds = { ...P, Om: 1, OL: 0, Or: 0 }, milne = { ...P, Om: 0, OL: 0, Or: 0 };
+check('EdS age = 2/(3H0)', Cosmo.ageGyr(eds), 2 / 3 * Cosmo.GYR_H / P.H0, 1e-3);
+check('Milne age = 1/H0', Cosmo.ageGyr(milne), Cosmo.GYR_H / P.H0, 1e-3);
+check('Planck age ≈ 13.8 Gyr', Cosmo.ageGyr(P), 13.8, 0.01);
+check('D_C(z=1) Planck ≈ 3.4 Gpc', Cosmo.comoving({ ...P, H0: 67.7, Om: 0.31 }, 1) / 1000, 3.4, 0.03);
+check('EdS D_C(z=1) = 2c/H0 (1-1/√2)', Cosmo.comoving(eds, 1), 2 * Cosmo.C_KMS / P.H0 * (1 - Math.SQRT1_2), 1e-4);
+check('Milne D_L(z=1) = (c/H0)·z(1+z/2)', Cosmo.distances(milne, 1).dl, Cosmo.C_KMS / P.H0 * 1.5, 1e-4);
+check('Growth D(a)=a in EdS: D(0.5)', Cosmo.growth(eds).Dof(0.5), 0.5, 5e-3);
+check('Growth rate f≈Ωm^0.55 today', Cosmo.growth(P).f(1), Cosmo.omegas(P, 1).m ** 0.55, 0.02);
+const pk = Cosmo.powerSpectrum(P);
+{ // sigma8 recheck by independent integration
+  let s2 = 0; const n = 3000, l0 = Math.log(1e-4), l1 = Math.log(1e2), dl = (l1 - l0) / n;
+  for (let i = 0; i <= n; i++) { const k = Math.exp(l0 + i * dl), x = 8 * k, W = 3 * (Math.sin(x) - x * Math.cos(x)) / x ** 3;
+    s2 += (i === 0 || i === n ? .5 : 1) * k ** 3 * pk(k) * W * W / (2 * Math.PI ** 2) * dl; }
+  check('σ8 = 0.81', Math.sqrt(s2), 0.81, 2e-3);
+}
+const g = Cosmo.cmbGeometry(P);
+check('CMB acoustic scale ℓ_A ≈ 301', g.lA, 301, 0.03);
+const ells = Array.from({ length: 800 }, (_, i) => i + 2), D = Cosmo.cmbSpectrum(P, ells);
+let i1 = 0; for (let i = 1; i < 700; i++) if (D[i] > D[i1]) i1 = i;
+check('First acoustic peak ℓ ≈ 220', ells[i1], 220, 0.04);
+
+/* ---- dark matter ---- */
+{
+  const D = DarkPhys, hh = D.halo(150, 10, 67.7);
+  check('Halo: v_h(r200) = V200', Math.sqrt(D.vHalo2(hh.r200, hh)), 150, 1e-9);
+  check('Halo: enclosed mass at r200 = V200² r200 / G', D.mHaloEnc(hh.r200, hh), 150 ** 2 * hh.r200 / D.G, 1e-9);
+  check('Halo: M200 = 200 ρcrit (4π/3) r200³ (ρcrit from H0)', hh.M200, 100 * (67.7 / 1000) ** 2 * hh.r200 ** 3 / D.G, 1e-9);
+  check('Bessel I0(1) = 1.2660659', D.I0(1), 1.2660659, 1e-6);
+  check('Bessel K0(1) = 0.4210244', D.K0(1), 0.4210244, 1e-6);
+  check('Bessel I1(2) = 1.5906369', D.I1(2), 1.5906369, 1e-6);
+  check('Bessel K1(3) = 0.0401564', D.K1(3), 0.0401564, 1e-5);
+  // Freeman (1970) disk: v_max² = 0.3866 · G M / Rd near r = 2.15 Rd
+  { let m = 0; for (let r = 0.5; r < 20; r += 0.01) m = Math.max(m, D.vDisk2(r, 1e11, 3)); check('Freeman disk peak v² = 0.3866 G M/Rd (v_max = 0.622 √(GM/Rd))', m, 0.3866 * D.G * 1e11 / 3, 2e-3); }
+  // MOND deep limit: v^4 -> G M a0
+  check('MOND far-field v⁴ = G M a0', D.vMond2(2000, 5e10, 3) ** 2, D.G * 5e10 * D.A0, 2e-2);
+  const r1 = D.relic(100, 2.2e-26);
+  check('Relic Ωh² (100 GeV, 2.2e-26 cm³/s) ≈ 0.12', r1.omh2, 0.12, 0.15);
+  check('Relic freeze-out x_f ≈ 20-25', r1.xf, 22, 0.15);
+  check('Relic Ωh² ∝ 1/<σv>', D.relic(100, 1.1e-26).omh2 / r1.omh2, 2, 0.1);
+}
+const h = Cosmo.history({ ...P, Om: 2, OL: 0, Or: 0 });
+out.innerHTML += `<span class="${h.bounded ? 'ok' : 'bad'}">${h.bounded ? 'PASS' : 'FAIL'}</span> closed Ωm=2 universe recollapses\n`;
+if (!h.bounded) fails++;
+out.innerHTML += `\n<b>${fails ? fails + ' FAILED' : 'ALL PASSED'}</b>`;
+document.title = fails ? 'FAIL' : 'PASS';
+</script></body></html>
