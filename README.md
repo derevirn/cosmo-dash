@@ -21,18 +21,15 @@
 ---
 
 ## 1. Overview
-
-The dashboard is a static website: open `index.html` and it works, with no build step, no server and no internet connection. Plotly and KaTeX are bundled in `js/vendor/`. Python appears only in the verification scripts, never in the dashboard itself.
-
-It is meant for both curious newcomers and people who work with the physics. Every tab has short explanations you can switch on for beginners, and a "For scientists" box with the equations, assumptions, limits and references.
+This is a [dashboard](https://giannis.io/cosmo-dash) providing simulations for the fundamental Cosmology topics and concepts. It was created for laypeople, students and people interested in an educational tool that introduces Cosmology interactively. Every tab has explanations that are optionally enabled for beginners, as well as a section for advanced users and scientists, including equations, assumptions and references.
 
 ### The eleven tabs
 
-The tabs follow the order in which a cosmology course usually introduces the topics.
+The included tabs loosely follow the order that cosmology courses introduce the main topics.
 
 | Tab | What you can do |
 |---|---|
-| **Start here** | A guided tour, the five reference universes, a glossary, and a plain list of what is real and what is simplified |
+| **Start here** | A guided tour, the five reference universes, a glossary, and a plain list of what is accurate and what is simplified |
 | **Expansion** | Solve the Friedmann equation for any universe. Watch the scale factor, density parameters, H(z) and deceleration, with an animated expanding grid |
 | **Distances & Hubble diagram** | Comoving, luminosity and angular-diameter distance, lookback time, and a supernova Hubble diagram with residuals |
 | **Dark matter** | Build a galaxy (exponential disk plus NFW halo, with MOND for comparison), see enclosed mass and the cosmic matter budget, and explore thermal-relic freeze-out |
@@ -47,8 +44,6 @@ The tabs follow the order in which a cosmology course usually introduces the top
 ---
 
 ## 2. Brief tutorial
-
-**Running it.** Double-click `index.html`. Any modern browser works.
 
 **1. Pick a universe.** The left panel holds the cosmological parameters: H₀, Ω<sub>m</sub>, Ω<sub>Λ</sub>, w₀, wₐ, Ω<sub>r</sub> and Ω<sub>b</sub>. The five buttons at the top load reference universes:
 
@@ -66,7 +61,7 @@ Every tab reacts immediately when you change a parameter or load a preset.
 
 **3. Turn on the explanations.** The 💡 button in the top bar shows or hides the plain-language boxes and the "How to read this" notes. They are off by default and the choice is remembered.
 
-**4. Open "For scientists".** At the bottom of each tab, expand *For scientists: equations, assumptions, limits & references*. It lists the equations, the numerical method, what is approximated, and the numbered references. Click an inline citation such as [12] to jump to its entry. Citation numbers are global, so a source has the same number on every tab.
+**4. Open "For scientists".** At the bottom of each tab, expand *For scientists: equations, assumptions & references*. It lists the equations, the numerical method, what is approximated, and the numbered references. Click an inline citation such as [12] to jump to its entry. Citation numbers are global, so a source has the same number on every tab.
 
 **5. Switch themes.** The button at the top right toggles light and dark mode.
 
@@ -80,7 +75,7 @@ Every tab reacts immediately when you change a parameter or load a preset.
 
 ## 3. Scientific rigour
 
-The dashboard aims to be accurate where that is cheap and honest where it is not. Each component falls into one of three groups.
+The dashboard aims to be accurate where it is computationally cheap and transparent where it is not. Each component falls into one of three groups.
 
 ### Real equations, numerically solved
 
@@ -111,7 +106,7 @@ The dashboard aims to be accurate where that is cheap and honest where it is not
 ### Transparency
 
 - Synthetic data and schematic graphics are labelled where they appear.
-- Every tab cites its sources in IEEE style, with a DOI, arXiv, ADS or ISBN link for each entry. The 47 cited sources were checked against Crossref and arXiv for title, authors, volume, pages and year.
+- Every tab cites its sources in IEEE style, with a DOI, arXiv, ADS or ISBN link for each entry. 
 - Equations are typeset from the same formulas the code uses, and were checked against the implementation.
 
 ---
@@ -122,8 +117,8 @@ Two layers of checking, for different purposes.
 
 | | `tests.html` | `verification/` |
 |---|---|---|
-| **Purpose** | Quick tripwire for broken formulas | Audit against independent code |
-| **How to run** | Open the file in a browser | `python verification/verify.py` |
+| **Purpose** | Quick [compatibility check](https://giannis.io/cosmo-dash/tests.html) for broken formulas | Audit against independent code |
+| **How to run** | Open the [link](https://giannis.io/cosmo-dash/tests.html) in your browser | `python verification/verify.py` |
 | **Needs** | Nothing | Python with numpy, scipy, astropy and playwright |
 | **Compares with** | Closed-form answers and well-known numbers | astropy, scipy, numpy, analytic limits, published values |
 | **Checks** | 23 | 180 |
@@ -132,7 +127,7 @@ Two layers of checking, for different purposes.
 
 ### Latest result
 
-`tests.html` passes all 23 checks. The verification report passes **179 of 180** checks, with no page or console errors. Open [verification/report.html](verification/report.html) for the full table.
+`tests.html` passes all 23 checks. The verification report passes **179 of 180** checks, with no page or console errors. Open [verification/report.html](https://giannis.io/cosmo-dash/verification/report.html) for the full table.
 
 ### What the report covers
 
@@ -170,15 +165,14 @@ python verification/verify.py     # rewrites verification/report.md and report.h
 
 ## How this was built
 
-This dashboard was built with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, working with a human who set the goals and reviewed the results. Because AI-written physics deserves extra scrutiny, every precaution was taken to make the calculations, citations and results trustworthy:
+This dashboard was built with Anthropic [Claude Code](https://claude.com/claude-code) (Sonnet 5.5 model), guided by the goals and specifications I established. Every precaution was taken to make the calculations, citations and results trustworthy:
 
-- **Calculations** are checked against independent implementations (astropy, scipy, numpy, closed-form limits and published values), not just against the dashboard's own code. See [Verification](#4-verification) and the [full report](verification/report.html).
+- **Calculations** are checked against independent implementations (astropy, scipy, numpy, closed-form limits and published values), not just against the dashboard's own code. See [Verification](#4-verification) and the [full report](https://giannis.io/cosmo-dash/verification/report.html).
 - **Citations** were looked up record by record in Crossref, arXiv and the Open Library catalogue, checking title, authors, volume, pages, year and that each link resolves. Four book links and two ADS links could not be fully machine-checked, and the report's notes say so.
 - **Equations** shown in the "For scientists" boxes were checked against the code that computes them, and against standard forms in the literature.
 - **Limitations are stated openly:** simplified models are labelled on the page, and the one known failing check is left visible rather than hidden.
 
-Even so, this is software, not a peer-reviewed publication. If you find an error in a number, an equation or a reference, please report it. For research use, cross-check against production codes such as CAMB or CLASS, Gadget or RAMSES, and PArthENoPE.
-
+That being said, I am **not an expert** in Cosmology, but rather an enthusiast having a quantitative and research background. In case you find any errors or bugs reference, please let me know by creating a new issue or pull request!
 ---
 
 ## Project layout
